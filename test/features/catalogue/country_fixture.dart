@@ -1,15 +1,25 @@
-/// A REST Countries item as the API sends it.
+/// A countries.dev item as the API sends it (trimmed).
 Map<String, dynamic> kazakhstanJson() => {
-  'cca3': 'KAZ',
-  'name': {'common': 'Kazakhstan', 'official': 'Republic of Kazakhstan'},
+  'alpha3Code': 'KAZ',
+  'name': 'Kazakhstan',
+  'nativeName': 'Қазақстан',
   'flag': '🇰🇿',
-  'capital': ['Astana'],
+  'flags': {
+    'png': 'https://flagcdn.com/w320/kz.png',
+    'svg': 'https://flagcdn.com/kz.svg',
+  },
+  'capital': 'Astana',
   'region': 'Asia',
   'subregion': 'Central Asia',
   'population': 19622000,
-  'currencies': {
-    'KZT': {'name': 'Kazakhstani tenge', 'symbol': '₸'},
+  'currencies': [
+    {'code': 'KZT', 'name': 'Kazakhstani tenge', 'symbol': '₸'},
+  ],
+  'languages': [
+    {'name': 'Kazakh', 'iso639_1': 'kk', 'nativeName': 'Қазақ тілі'},
+    {'name': 'Russian', 'iso639_1': 'ru', 'nativeName': 'Русский'},
+  ],
+  'maps': {
+    'googleMaps': 'https://www.google.com/maps/search/?api=1&query=48,68',
   },
-  'languages': {'kaz': 'Kazakh', 'rus': 'Russian'},
-  'maps': {'googleMaps': 'https://goo.gl/maps/8VohMw8Q3sZb6eYc6'},
 };

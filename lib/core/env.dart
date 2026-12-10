@@ -15,7 +15,7 @@ abstract final class Env {
 
   static const countriesHost = String.fromEnvironment(
     'COUNTRIES_HOST',
-    defaultValue: 'restcountries.com',
+    defaultValue: 'countries.dev',
   );
 
   static const authHost = String.fromEnvironment(

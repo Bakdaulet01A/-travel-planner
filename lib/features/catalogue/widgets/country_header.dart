@@ -28,15 +28,12 @@ class CountryHeader extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          country.name.common,
+          country.name,
           style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           textAlign: TextAlign.center,
         ),
-        Text(
-          country.name.official,
-          style: text.bodyLarge,
-          textAlign: TextAlign.center,
-        ),
+        if (country.nativeName case final native?)
+          Text(native, style: text.bodyLarge, textAlign: TextAlign.center),
       ],
     );
   }

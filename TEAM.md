@@ -17,8 +17,8 @@
 
 ## Backend
 
-- Catalogue: REST Countries — `https://restcountries.com/v3.1`
-- Collection: MockAPI — `https://<project-id>.mockapi.io/api/v1/trips` (_TBD_)
+- Catalogue: countries.dev — `https://countries.dev` (REST Countries v3.1 was shut down)
+- Collection: MockAPI — `https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/trips`
 - Login: DummyJSON — `https://dummyjson.com/auth/login`
 
 ## Workflow

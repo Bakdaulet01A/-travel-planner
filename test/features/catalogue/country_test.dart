@@ -4,10 +4,11 @@ import 'package:travel_planner/features/catalogue/country.dart';
 import 'country_fixture.dart';
 
 void main() {
-  test('fromJson reads nested name, currencies and languages', () {
+  test('fromJson reads nested flags, currencies and languages', () {
     final country = Country.fromJson(kazakhstanJson());
 
-    expect(country.name.official, 'Republic of Kazakhstan');
+    expect(country.nativeName, 'Қазақстан');
+    expect(country.flagPng, 'https://flagcdn.com/w320/kz.png');
     expect(country.capital, 'Astana');
     expect(country.currencies.single.code, 'KZT');
     expect(country.languages, ['Kazakh', 'Russian']);
@@ -46,7 +47,7 @@ void main() {
     final country = Country.fromJson(kazakhstanJson());
     final again = Country.fromJson(country.toJson());
 
-    expect(again.name.common, country.name.common);
+    expect(again.name, country.name);
     expect(again.currencies.single.symbol, '₸');
     expect(again.mapsUrl, country.mapsUrl);
   });

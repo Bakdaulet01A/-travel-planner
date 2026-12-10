@@ -28,7 +28,7 @@ class CountryCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      country.name.common,
+                      country.name,
                       style: text.titleMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),

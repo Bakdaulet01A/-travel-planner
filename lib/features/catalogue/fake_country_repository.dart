@@ -1,6 +1,5 @@
 import '../../core/api/api_exception.dart';
 import 'country.dart';
-import 'country_name.dart';
 import 'country_page.dart';
 import 'country_repository.dart';
 import 'currency.dart';
@@ -22,7 +21,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'KAZ',
       'Kazakhstan',
-      'Republic of Kazakhstan',
+      'Қазақстан',
       '🇰🇿',
       'Asia',
       'Astana',
@@ -32,7 +31,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'JPN',
       'Japan',
-      'Japan',
+      '日本',
       '🇯🇵',
       'Asia',
       'Tokyo',
@@ -42,7 +41,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'TUR',
       'Turkey',
-      'Republic of Türkiye',
+      'Türkiye',
       '🇹🇷',
       'Asia',
       'Ankara',
@@ -52,7 +51,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'FRA',
       'France',
-      'French Republic',
+      'France',
       '🇫🇷',
       'Europe',
       'Paris',
@@ -62,7 +61,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'ITA',
       'Italy',
-      'Italian Republic',
+      'Italia',
       '🇮🇹',
       'Europe',
       'Rome',
@@ -72,7 +71,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'NOR',
       'Norway',
-      'Kingdom of Norway',
+      'Norge',
       '🇳🇴',
       'Europe',
       'Oslo',
@@ -82,7 +81,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'EGY',
       'Egypt',
-      'Arab Republic of Egypt',
+      'مصر',
       '🇪🇬',
       'Africa',
       'Cairo',
@@ -92,7 +91,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'MAR',
       'Morocco',
-      'Kingdom of Morocco',
+      'المغرب',
       '🇲🇦',
       'Africa',
       'Rabat',
@@ -102,7 +101,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'BRA',
       'Brazil',
-      'Federative Republic of Brazil',
+      'Brasil',
       '🇧🇷',
       'Americas',
       'Brasília',
@@ -122,7 +121,7 @@ class FakeCountryRepository implements CountryRepository {
     _country(
       'AUS',
       'Australia',
-      'Commonwealth of Australia',
+      'Australia',
       '🇦🇺',
       'Oceania',
       'Canberra',
@@ -147,7 +146,7 @@ class FakeCountryRepository implements CountryRepository {
     final q = query.trim().toLowerCase();
     final items = countries
         .where((c) => region == null || c.region == region)
-        .where((c) => q.isEmpty || c.name.common.toLowerCase().contains(q))
+        .where((c) => q.isEmpty || c.name.toLowerCase().contains(q))
         .toList();
     return CountryPage(
       items,
@@ -174,8 +173,8 @@ class FakeCountryRepository implements CountryRepository {
 
   static Country _country(
     String code,
-    String common,
-    String official,
+    String name,
+    String nativeName,
     String flag,
     String region,
     String capital,
@@ -183,12 +182,13 @@ class FakeCountryRepository implements CountryRepository {
     Currency currency,
   ) => Country(
     code: code,
-    name: CountryName(common: common, official: official),
+    name: name,
+    nativeName: nativeName,
     flag: flag,
     region: region,
     capital: capital,
     population: population,
     currencies: [currency],
-    mapsUrl: 'https://www.google.com/maps/search/$common',
+    mapsUrl: 'https://www.google.com/maps/search/$name',
   );
 }

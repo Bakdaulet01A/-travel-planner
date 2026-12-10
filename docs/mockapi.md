@@ -8,7 +8,7 @@ the host from `--dart-define-from-file=env/dev.json` (`API_HOST`, `API_BASE_PATH
 | Field | MockAPI type | Example | Notes |
 |---|---|---|---|
 | `id` | Object ID | `"1"` | created by MockAPI, a string |
-| `countryCode` | String | `"JPN"` | REST Countries `cca3` |
+| `countryCode` | String | `"JPN"` | countries.dev `alpha3Code` |
 | `countryName` | String | `"Japan"` | |
 | `flag` | String | `"🇯🇵"` | emoji from REST Countries |
 | `startDate` | String | `"2027-04-01T00:00:00.000"` | ISO 8601, parsed with `DateTime` |
@@ -37,8 +37,16 @@ the host from `--dart-define-from-file=env/dev.json` (`API_HOST`, `API_BASE_PATH
    - `DELETE .../trips/1` → **200**;
    - `GET .../trips/999` → **404**.
    Save the screenshots in `docs/postman/`.
-7. Do the same for `https://restcountries.com/v3.1/name/japan?fields=name,cca3,flag,capital,region,population`
-   and `https://dummyjson.com/auth/login`.
+7. Do the same for `https://countries.dev/name/japan?fields=name,alpha3Code,flag,capital,region,population`,
+   `https://countries.dev/alpha/JPN` and `POST https://dummyjson.com/auth/login`
+   (wrong password → **400** `{"message":"Invalid credentials"}`).
 
 Status codes MockAPI is expected to return (checked by `HttpTripRepository`):
 create 201, delete 200 (204 also accepted), unknown id 404.
+
+## Checked on 2026-12-10
+
+With curl and from the app on the emulator: `GET` list 200, `POST` 201, `PUT` 200,
+`GET` by id 200, `DELETE` 200; test records were deleted afterwards.
+This MockAPI project answers **500** (not 404) for an id that does not exist,
+so the app shows the server-error message in that case.

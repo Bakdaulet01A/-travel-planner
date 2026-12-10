@@ -80,7 +80,7 @@ void main() {
       return http.Response('[]', 200);
     });
 
-    await api.get('/v3.1/all');
+    await api.get('/countries');
 
     expect(sent?.headers.containsKey('Authorization'), isFalse);
   });

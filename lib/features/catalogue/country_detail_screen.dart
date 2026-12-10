@@ -25,7 +25,7 @@ class CountryDetailScreen extends StatelessWidget {
     final today = DateUtils.dateOnly(DateTime.now());
     final draft = Trip(
       countryCode: country.code,
-      countryName: country.name.common,
+      countryName: country.name,
       flag: country.flag,
       startDate: today.add(const Duration(days: 30)),
       endDate: today.add(const Duration(days: 37)),
@@ -51,7 +51,7 @@ class CountryDetailScreen extends StatelessWidget {
     final error = model.error;
     final maps = country.mapsUrl;
     return Scaffold(
-      appBar: AppBar(title: Text(country.name.common)),
+      appBar: AppBar(title: Text(country.name)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
@@ -80,7 +80,7 @@ class CountryDetailScreen extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: () => _open(
               context,
-              Uri.https('en.wikipedia.org', '/wiki/${country.name.common}'),
+              Uri.https('en.wikipedia.org', '/wiki/${country.name}'),
             ),
             icon: const Icon(Icons.menu_book_outlined),
             label: const Text('Read on Wikipedia'),

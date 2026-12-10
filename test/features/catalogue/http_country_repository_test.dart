@@ -20,7 +20,7 @@ void main() {
 
   HttpCountryRepository repoWith(MockClientHandler handler) =>
       HttpCountryRepository(
-        ApiClient(MockClient(handler), host: 'restcountries.com'),
+        ApiClient(MockClient(handler), host: 'countries.dev'),
         CountryCache(() async => dir),
       );
 
@@ -36,7 +36,7 @@ void main() {
 
     final page = await repo.search(query: 'kaz');
 
-    expect(asked?.path, '/v3.1/name/kaz');
+    expect(asked?.path, '/name/kaz');
     expect(asked?.queryParameters['fields'], HttpCountryRepository.listFields);
     expect(page.items.single.code, 'KAZ');
     expect(page.fromCache, isFalse);
@@ -59,7 +59,7 @@ void main() {
 
     expect(page.fromCache, isTrue);
     expect(page.savedAt, isNotNull);
-    expect(page.items.single.name.common, 'Kazakhstan');
+    expect(page.items.single.name, 'Kazakhstan');
   });
 
   test('offline with no cache rethrows NoConnectionException', () {

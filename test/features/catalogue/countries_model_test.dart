@@ -37,6 +37,6 @@ void main() {
     final fast = model.search(query: 'turkey');
     await Future.wait([slow, fast]);
 
-    expect(model.items.single.name.common, 'Turkey');
+    expect(model.items.single.name, 'Turkey');
   });
 }

@@ -19,6 +19,8 @@ abstract final class ConfirmDialog {
             child: const Text('Cancel'),
           ),
           FilledButton(
+            // The theme makes filled buttons full-width; not in a dialog.
+            style: FilledButton.styleFrom(minimumSize: const Size(88, 44)),
             onPressed: () => Navigator.pop(context, true),
             child: Text(confirmLabel),
           ),

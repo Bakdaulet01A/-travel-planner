@@ -1,5 +1,5 @@
 {
   "ENV": "prod",
-  "API_HOST": "REPLACE_WITH_PROJECT_ID.mockapi.io",
+  "API_HOST": "6b1af0e311ecea21e8b6c632.mockapi.io",
   "API_BASE_PATH": "/api/v1"
 }

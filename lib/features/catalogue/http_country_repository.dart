@@ -8,11 +8,9 @@ import 'country_repository.dart';
 class HttpCountryRepository implements CountryRepository {
   HttpCountryRepository(this._api, this._cache);
 
-  /// REST Countries allows at most 10 fields per request.
-  static const listFields = 'name,cca3,flag,capital,region,population';
-  static const detailFields =
-      'name,cca3,flags,capital,region,subregion,population,'
-      'currencies,languages,maps';
+  /// countries.dev returns only these fields for the list (about 10 KB
+  /// for all countries instead of 330 KB).
+  static const listFields = 'name,alpha3Code,flag,capital,region,population';
 
   final ApiClient _api;
   final CountryCache _cache;
@@ -20,21 +18,21 @@ class HttpCountryRepository implements CountryRepository {
   @override
   Future<CountryPage> search({String query = '', String? region}) async {
     final path = query.trim().isNotEmpty
-        ? '/v3.1/name/${query.trim()}'
+        ? '/name/${query.trim()}'
         : region == null
-        ? '/v3.1/all'
-        : '/v3.1/region/$region';
+        ? '/countries'
+        : '/region/$region';
     try {
       final json = await _api.get(path, query: {'fields': listFields});
       var items = _parseList(json);
       if (query.trim().isNotEmpty && region != null) {
         items = items.where((c) => c.region == region).toList();
       }
-      items.sort((a, b) => a.name.common.compareTo(b.name.common));
+      items.sort((a, b) => a.name.compareTo(b.name));
       await _cache.write(items);
       return CountryPage(items);
     } on NotFoundException {
-      // REST Countries answers 404 when a name search finds nothing.
+      // countries.dev answers 404 when a name search finds nothing.
       return const CountryPage([]);
     } on NoConnectionException {
       final cached = await _cache.read();
@@ -45,12 +43,8 @@ class HttpCountryRepository implements CountryRepository {
 
   @override
   Future<Country> getByCode(String code) async {
-    final json = await _api.get(
-      '/v3.1/alpha/$code',
-      query: {'fields': detailFields},
-    );
-    final object = json is List && json.isNotEmpty ? json.first : json;
-    return _parse(() => Country.fromJson(object as Map<String, dynamic>));
+    final json = await _api.get('/alpha/$code');
+    return _parse(() => Country.fromJson(json as Map<String, dynamic>));
   }
 
   List<Country> _parseList(dynamic json) => _parse(

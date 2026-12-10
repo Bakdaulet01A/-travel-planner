@@ -1,9 +1,8 @@
 import '../../core/api/json_read.dart';
-import 'country_name.dart';
 import 'currency.dart';
 
-/// One country from REST Countries. The list request asks for a few fields,
-/// the detail request for more, so the extra fields are nullable.
+/// One country from countries.dev. The list request asks for a few fields,
+/// the detail request gets the whole object, so the extras are nullable.
 class Country {
   const Country({
     required this.code,
@@ -11,6 +10,7 @@ class Country {
     required this.flag,
     required this.region,
     required this.population,
+    this.nativeName,
     this.capital,
     this.subregion,
     this.flagPng,
@@ -20,34 +20,37 @@ class Country {
   });
 
   factory Country.fromJson(Map<String, dynamic> json) {
-    final capitals = json.readOrNull<List<dynamic>>('capital') ?? const [];
     final flags = json.readOrNull<Map<String, dynamic>>('flags');
     final maps = json.readOrNull<Map<String, dynamic>>('maps');
-    final currencies =
-        json.readOrNull<Map<String, dynamic>>('currencies') ?? const {};
-    final languages =
-        json.readOrNull<Map<String, dynamic>>('languages') ?? const {};
+    final currencies = json.readOrNull<List<dynamic>>('currencies') ?? const [];
+    final languages = json.readOrNull<List<dynamic>>('languages') ?? const [];
 
     return Country(
-      code: json.read<String>('cca3'),
-      name: CountryName.fromJson(json.read<Map<String, dynamic>>('name')),
+      code: json.read<String>('alpha3Code'),
+      name: json.read<String>('name'),
+      nativeName: json.readOrNull<String>('nativeName'),
       flag: json.readOrNull<String>('flag') ?? '',
       region: json.read<String>('region'),
       population: json.read<num>('population').toInt(),
-      capital: capitals.whereType<String>().firstOrNull,
+      capital: json.readOrNull<String>('capital'),
       subregion: json.readOrNull<String>('subregion'),
       flagPng: flags?.readOrNull<String>('png'),
       mapsUrl: maps?.readOrNull<String>('googleMaps'),
       currencies: [
-        for (final entry in currencies.entries)
-          Currency.fromJson(entry.key, _object(entry.value, 'currencies')),
+        for (final item in currencies)
+          Currency.fromJson(_object(item, 'currencies')),
       ],
-      languages: languages.values.whereType<String>().toList(),
+      languages: [
+        for (final item in languages)
+          _object(item, 'languages').read<String>('name'),
+      ],
     );
   }
 
+  /// ISO 3166-1 alpha-3, for example KAZ.
   final String code;
-  final CountryName name;
+  final String name;
+  final String? nativeName;
   final String flag;
   final String region;
   final int population;
@@ -68,24 +71,26 @@ class Country {
   }
 
   Map<String, dynamic> toJson() => {
-    'cca3': code,
-    'name': name.toJson(),
+    'alpha3Code': code,
+    'name': name,
+    'nativeName': ?nativeName,
     'flag': flag,
     'region': region,
     'population': population,
-    'capital': [?capital],
+    'capital': ?capital,
     'subregion': ?subregion,
     'flags': {'png': ?flagPng},
     'maps': {'googleMaps': ?mapsUrl},
-    'currencies': {for (final c in currencies) c.code: c.toJson()},
-    'languages': {
-      for (var i = 0; i < languages.length; i++) 'l$i': languages[i],
-    },
+    'currencies': [for (final c in currencies) c.toJson()],
+    'languages': [
+      for (final l in languages) {'name': l},
+    ],
   };
 
   Country copyWith({String? capital, int? population}) => Country(
     code: code,
     name: name,
+    nativeName: nativeName,
     flag: flag,
     region: region,
     population: population ?? this.population,
