@@ -20,6 +20,7 @@
 - Catalogue: countries.dev — `https://countries.dev` (REST Countries v3.1 was shut down)
 - Collection: MockAPI — `https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/trips`
 - Login: DummyJSON — `https://dummyjson.com/auth/login`
+- Repository: https://github.com/Bakdaulet01A/-travel-planner (Releases v1.0.0 and v1.0.1)
 
 ## Workflow
 
@@ -29,9 +30,15 @@
 
 ## Contributions
 
+State on 2026-12-11 (real output, before any team work is recorded):
+
 ```
-(paste `git shortlog -sn` on the day of the defence)
+$ git shortlog -sn HEAD
+     5  Bakdaulet01A
 ```
+
+One author, no pull requests on GitHub yet: R2 and R3 are not met. Paste the
+output again on the day of the defence.
 
 ## Decisions
 

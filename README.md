@@ -4,7 +4,12 @@ Lab 2 (Mobile Development): a production-ready REST API client in Flutter.
 Explore countries from **countries.dev**, open one, and plan a trip that is
 stored on your own **MockAPI** backend (full CRUD). Sign-in goes through **DummyJSON**.
 
-_Screenshots: to be added (`docs/screenshots/`)._
+<p>
+  <img src="docs/screenshots/catalogue.png" width="240" alt="Explore: countries from countries.dev">
+  <img src="docs/screenshots/country_detail.png" width="240" alt="Country detail with nested currency and language">
+</p>
+
+Screenshots: release v1.0.1 (x86_64 APK) on the Android emulator, real APIs, 2026-12-11.
 
 ## Run
 
@@ -18,7 +23,7 @@ flutter test
 bash tool/check_layers.sh
 ```
 
-Releases: v1.0.0 (published on GitHub), v1.0.1 (built and signed locally) — see [CHANGELOG.md](CHANGELOG.md) and [docs/release.md](docs/release.md). Planted crash: [docs/trace.md](docs/trace.md). Postman checks: [docs/postman.md](docs/postman.md) — 13 requests, screenshots in `docs/postman/`.
+Releases: [v1.0.0 and v1.0.1 on GitHub](https://github.com/Bakdaulet01A/-travel-planner/releases) (arm64 APK in both, `symbols-1.0.1.zip` in v1.0.1; SHA-256 of the assets match the local builds) — see [CHANGELOG.md](CHANGELOG.md) and [docs/release.md](docs/release.md). Planted crash: [docs/trace.md](docs/trace.md). Manual checks still to record: [docs/manual-checks.md](docs/manual-checks.md). Postman checks: [docs/postman.md](docs/postman.md) — 13 requests, screenshots in `docs/postman/`.
 
 ## Architecture in five lines
 
@@ -44,7 +49,7 @@ _To be written by the team: 8–12 sentences, each with the owner's name (R45)._
 
 ## Pre-release checklist (14 boxes, R44)
 
-State for v1.0.1 (2026-12-11): 11 of 14 ticked. Open: 5 (fakes with Wi-Fi off not re-checked by hand), 13 (no Android phone yet — the user has an iPhone), 14 (GitHub Release v1.0.1 not published yet; v1.0.0 is published).
+State after both releases (2026-12-11): 12 of 14 ticked. Open: 5 (fakes with Wi-Fi off not re-checked by hand), 13 (no Android phone yet — the user has only an iPhone).
 
 - [x] 1. `flutter analyze` shows 0 issues — proof: output above (2026-12-11)
 - [x] 2. `dart format .` makes no changes — proof: output above (2026-12-11)
@@ -59,7 +64,7 @@ State for v1.0.1 (2026-12-11): 11 of 14 ticked. Open: 5 (fakes with Wi-Fi off no
 - [x] 11. Own icon, Android 12 splash, app name "Travel Planner" — proof: `assets/`, `AndroidManifest.xml`
 - [x] 12. Only INTERNET and CAMERA permissions; iOS camera usage string — proof: `AndroidManifest.xml`, `Info.plist`
 - [ ] 13. APK installed from the file on a real phone over mobile data
-- [ ] 14. GitHub Releases v1.0.0 and v1.0.1 with the arm64 APK; CHANGELOG matches
+- [x] 14. GitHub Releases v1.0.0 and v1.0.1 with the arm64 APK; CHANGELOG matches — proof: the Releases page; asset SHA-256 equal to `release_archive/` (checked through the GitHub API)
 
 ## APIs
 
