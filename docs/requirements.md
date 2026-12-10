@@ -2,6 +2,8 @@
 
 Catalogue API: countries.dev (REST Countries v3.1 was shut down; see README).
 
+Postman evidence (sections 1–2 of the brief): **done** — 13 screenshots in `docs/postman/`, mapped in `docs/postman.md`: countries.dev list, search, region, detail and 404; DummyJSON 200 and 400; MockAPI GET list, POST 201, GET by id, PUT, DELETE and the 500 for a missing id. Tokens are hidden.
+
 Legend: **Done** — in code and checked (tests, analyzer or emulator run);
 **Code** — implemented, not yet checked by hand; **Partial**; **Pending** — needs the team or an action outside the code.
 
@@ -16,7 +18,7 @@ Summary (2026-12-11): Done 30 · Code 4 (R12, R26, R31, R32) · Partial 5 (R4, R
 | R5 | Done | `lib/core/api/api_client.dart`; tests in `test/core/api/` |
 | R6 | Done | `api_exception.dart` (6 subclasses); exhaustive switch in `core/widgets/error_view.dart` |
 | R7 | Done | `*_repository.dart`, `http_*`, `fake_*` per resource; fakes have `failWith` and `delay` |
-| R8 | Done | `http_trip_repository.dart` (POST 201, PUT 200, DELETE 200/204); checked against MockAPI from curl and the app on 2026-12-10; host in `TEAM.md` and `env/*.json` Confirmed by the user on the emulator with real APIs on 2026-12-11. |
+| R8 | Done | `http_trip_repository.dart` (POST 201, PUT 200, DELETE 200/204); checked against MockAPI from curl and the app on 2026-12-10 and in Postman (`docs/postman/02–05, 13`) on 2026-12-11; host in `TEAM.md` and `env/*.json` Confirmed by the user on the emulator with real APIs on 2026-12-11. |
 | R9 | Done | Only the trips `ApiClient` gets `SecureStore`; `AuthUser` has no token field |
 | R10 | Done | `tool/check_layers.sh` prints nothing |
 | R11 | Done | `ApiClient._log`, `kDebugMode` only, no headers logged |

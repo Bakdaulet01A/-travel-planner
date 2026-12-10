@@ -55,3 +55,26 @@ pm.environment.set("id", pm.response.json().id);
 
 Each screenshot should show the method, the URL, the status code and the body.
 Never leave a real token visible.
+
+## Evidence recorded on 2026-12-11
+
+The user ran the requests in Postman and saved these screenshots (in the order they were taken):
+
+| File | Request | Result | Plan row |
+|---|---|---|---|
+| `01_get_trips_empty.png` | `GET /trips` | 200 `[]` | 8 |
+| `02_post_trip.png` | `POST /trips` | 201, `id "2"` | 9 |
+| `03_put_trip.png` | `PUT /trips/2` (budget, rating, status) | 200 | 11 |
+| `04_delete_trip.png` | `DELETE /trips/2` | 200 | 12 |
+| `05_get_trip_500.png` | `GET /trips/99999` | 500 `Something went wrong while parsing response JSON` | 13 |
+| `06_get_countries.png` | `GET countries.dev/countries` | 200, 62.6 KB, nested `maps`, `flags` | 1 |
+| `07_search_country.png` | `GET countries.dev/name/Japan` | 200 | 2 |
+| `08_get_region.png` | `GET countries.dev/region/Europe` | 200 | 3 |
+| `09_login_success.png` | `POST dummyjson.com/auth/login` (public test user) | 200; tokens blacked out | 7 |
+| `10_login_invalid.png` | `POST dummyjson.com/auth/login`, wrong password | 400 `Invalid credentials` | 6 |
+| `11_get_country_alpha.png` | `GET countries.dev/alpha/JPN` | 200, one object with nested `flags` | 4 |
+| `12_search_country_404.png` | `GET countries.dev/name/zzzz` | 404, text `Country not found` | 5 |
+| `13_get_trip_by_id.png` | `GET /trips/1` (trip created by a separate POST, deleted afterwards) | 200 | 10 |
+
+All 13 plan rows are covered. No token is visible (`09` was blacked out before commit).
+MockAPI was empty (`[]`) after the run.

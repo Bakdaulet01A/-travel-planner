@@ -13,6 +13,9 @@ val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
+if (!keystorePropertiesFile.exists()) {
+    logger.warn("android/key.properties not found: release builds use the DEBUG key (not for publishing).")
+}
 
 android {
     namespace = "kz.bakdaulet.travelplanner"

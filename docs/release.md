@@ -14,11 +14,11 @@ Keep a copy of `upload-keystore.jks` and the password outside the project
 
 ## 2. Create `android/key.properties`
 
-```
-storePassword=<your password>
-keyPassword=<your password>
-keyAlias=upload
-storeFile=../upload-keystore.jks
+Copy the template and put your passwords in the copy:
+
+```powershell
+Copy-Item android\key.properties.example android\key.properties
+notepad android\key.properties
 ```
 
 `storeFile` is relative to `android/app/`. Check that git ignores both files:
@@ -49,11 +49,21 @@ Output: `build\app\outputs\flutter-apk\app-arm64-v8a-release.apk` (plus armeabi-
 
 ## 5. Prove the signature
 
+`keytool -printcert -jarfile` says "Not a signed jar file" for these APKs
+(they use APK Signature Scheme v2), so use `apksigner` from the Android SDK:
+
 ```powershell
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -printcert -jarfile build\app\outputs\flutter-apk\app-arm64-v8a-release.apk | Out-File -Encoding utf8 docs\printcert.txt
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+& "$env:LOCALAPPDATA\Android\sdk\build-tools\37.0.0\apksigner.bat" verify --print-certs build\app\outputs\flutter-apk\app-arm64-v8a-release.apk 2>$null | Out-File -Encoding utf8 docs\printcert.txt
+Get-Content docs\printcert.txt
 ```
 
-The owner line must be your certificate, not `CN=Android Debug`.
+The `certificate DN` line must be your certificate, not `CN=Android Debug`.
+Gradle also prints a warning
+`android/key.properties not found: release builds use the DEBUG key` when the file is missing.
+
+Trial build on 2026-12-11 without `key.properties`: `assembleRelease` passed
+(arm64 APK 17.5 MB) and was signed `CN=Android Debug`, as expected; it was deleted.
 
 ## 6. Install on a real phone
 

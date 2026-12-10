@@ -18,7 +18,7 @@ flutter test
 bash tool/check_layers.sh
 ```
 
-Release: see [docs/release.md](docs/release.md). Postman checks: [docs/postman.md](docs/postman.md).
+Release: see [docs/release.md](docs/release.md). Postman checks: [docs/postman.md](docs/postman.md) — 13 requests, screenshots in `docs/postman/`.
 
 ## Architecture in five lines
 
