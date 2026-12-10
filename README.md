@@ -44,18 +44,20 @@ _To be written by the team: 8–12 sentences, each with the owner's name (R45)._
 
 ## Pre-release checklist (14 boxes, R44)
 
-- [ ] 1. `flutter analyze` shows 0 issues — proof: output above
-- [ ] 2. `dart format .` makes no changes — proof: output above
-- [ ] 3. All tests green offline — proof: test count above
-- [ ] 4. `tool/check_layers.sh` prints nothing
+State for v1.0.0 (2026-12-11): 9 of 14 ticked. Open: 5 (fakes with Wi-Fi off not re-checked), 6 (version bump comes with v1.0.1), 9 (symbols folder not found), 13 (no Android phone yet), 14 (no GitHub remote yet).
+
+- [x] 1. `flutter analyze` shows 0 issues — proof: output above (2026-12-11)
+- [x] 2. `dart format .` makes no changes — proof: output above (2026-12-11)
+- [x] 3. All tests green offline — proof: 41 tests passed (2026-12-11)
+- [x] 4. `tool/check_layers.sh` prints nothing (2026-12-11)
 - [ ] 5. App runs with `USE_FAKES=true` with Wi-Fi off
 - [ ] 6. applicationId `kz.bakdaulet.travelplanner`, version bumped (`1.0.1+2` or later)
-- [ ] 7. Own keystore; `key.properties` and `*.jks` not in git history — proof: `git log --all -- "*.jks"`
-- [ ] 8. Release signed with it — proof: `docs/printcert.txt`
+- [x] 7. Own keystore; `key.properties` and `*.jks` not in git history — proof: `git log --all -- "*.jks"` prints nothing (2026-12-11)
+- [x] 8. Release signed with it — proof: `docs/printcert.txt` (`CN=Bakdaulet Absatarov`)
 - [ ] 9. Built with `--release --split-per-abi --obfuscate --split-debug-info`; symbols archived
-- [ ] 10. About shows version, release mode, `prod`, the host
-- [ ] 11. Own icon, Android 12 splash, app name "Travel Planner"
-- [ ] 12. Only INTERNET and CAMERA permissions; iOS camera usage string
+- [x] 10. About shows version, release mode, `prod`, the host — proof: `docs/screenshot_about_release.png`
+- [x] 11. Own icon, Android 12 splash, app name "Travel Planner" — proof: `assets/`, `AndroidManifest.xml`
+- [x] 12. Only INTERNET and CAMERA permissions; iOS camera usage string — proof: `AndroidManifest.xml`, `Info.plist`
 - [ ] 13. APK installed from the file on a real phone over mobile data
 - [ ] 14. GitHub Releases v1.0.0 and v1.0.1 with the arm64 APK; CHANGELOG matches
 

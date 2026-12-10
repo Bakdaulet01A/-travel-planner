@@ -7,14 +7,14 @@ Postman evidence (sections 1–2 of the brief): **done** — 13 screenshots in `
 Legend: **Done** — in code and checked (tests, analyzer or emulator run);
 **Code** — implemented, not yet checked by hand; **Partial**; **Pending** — needs the team or an action outside the code.
 
-Summary (2026-12-11): Done 30 · Code 4 (R12, R26, R31, R32) · Partial 5 (R4, R36, R38, R39, R45) · Pending 6 (R1, R2, R3, R40, R43, R44).
+Summary (2026-12-11, after v1.0.0): Done 31 · Code 4 (R12, R26, R31, R32) · Partial 7 (R4, R36, R38, R39, R43, R44, R45) · Pending 3 (R1, R2, R3).
 
 | R | Status | Where / what is left |
 |---|---|---|
 | R1 | Pending | `TEAM.md` is a template; names, owners and decisions are not filled in yet |
 | R2 | Pending | Pull requests on GitHub with reviews by the partner |
 | R3 | Pending | `git shortlog -sn` with both names, at least 35 % each |
-| R4 | Partial | `CHANGELOG.md` has only `[Unreleased]`; two released entries come with v1.0.0 / v1.0.1 |
+| R4 | Partial | `CHANGELOG.md` has `[1.0.0] - 2026-12-11`; the second entry and both GitHub Releases come with v1.0.1 |
 | R5 | Done | `lib/core/api/api_client.dart`; tests in `test/core/api/` |
 | R6 | Done | `api_exception.dart` (6 subclasses); exhaustive switch in `core/widgets/error_view.dart` |
 | R7 | Done | `*_repository.dart`, `http_*`, `fake_*` per resource; fakes have `failWith` and `delay` |
@@ -50,9 +50,9 @@ Summary (2026-12-11): Done 30 · Code 4 (R12, R26, R31, R32) · Partial 5 (R4, R
 | R37 | Done | `flutter analyze`: `No issues found!`; `dart format .`: `Formatted 74 files (0 changed)`; both pasted in the README (2026-12-11) |
 | R38 | Partial | No `print()`; `docs/trace.md` (annotated planted crash) is still to do |
 | R39 | Partial | `kz.bakdaulet.travelplanner`, `flutter.*` values; version is `1.0.0+1`, bump at the second release |
-| R40 | Pending | Keystore and `key.properties` by you (`docs/release.md`); gradle is ready |
+| R40 | Done | Own keystore (`CN=Bakdaulet Absatarov`); `android/key.properties` and `*.jks` gitignored, never in history (full-history scan 2026-12-11); release signed with it — `docs/printcert.txt` (apksigner output: `keytool -printcert -jarfile` cannot read v2-only APKs); SHA-256 matches the built arm64 APK |
 | R41 | Done | `lib/core/env.dart`, `env/dev.json`, `env/prod.json` (MockAPI host set), About screen; no host switch |
 | R42 | Done | Own adaptive icon and Android 12 splash, name "Travel Planner", INTERNET + CAMERA, iOS camera string. iOS not built (Windows) |
-| R43 | Pending | Release build, symbols, install on a phone over mobile data |
-| R44 | Pending | Two GitHub Releases; checklist in README |
+| R43 | Partial | Signed release v1.0.0 built and checked on the Pixel 7 emulator (`docs/screenshot_about_release.png`: 1.0.0 (1), release, prod, hosts). **Missing:** no `symbols/1.0.0` found in the project, so the symbol archive cannot be shown; install on a real Android phone over mobile data not done (the user has only an iPhone) |
+| R44 | Partial | Checklist in README partly ticked with proofs; no GitHub remote yet, so no GitHub Releases |
 | R45 | Partial | README skeleton; screenshots, team table and Decisions to be written |
