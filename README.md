@@ -1,21 +1,25 @@
-# Travel Planner
+# Travel Planner — a Flutter REST client
 
-Lab 2 (Mobile Development): a production-ready REST API client in Flutter.
-Explore countries from **countries.dev**, open one, and plan a trip that is
-stored on your own **MockAPI** backend (full CRUD). Sign-in goes through **DummyJSON**.
+Explore countries, open one, and plan a trip: a Flutter app for travellers that reads the
+**countries.dev** catalogue, stores trips on a **MockAPI** backend with full CRUD, and signs in
+through **DummyJSON**.
 
-<p>
-  <img src="docs/screenshots/catalogue.png" width="240" alt="Explore: countries from countries.dev">
-  <img src="docs/screenshots/country_detail.png" width="240" alt="Country detail with nested currency and language">
-</p>
+| Explore | Country detail | Profile | About (release build) |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/catalogue.png" width="180" alt="Explore: countries from countries.dev"> | <img src="docs/screenshots/country_detail.png" width="180" alt="Country detail with nested currency and language"> | <img src="docs/screenshots/r32_persistence.png" width="180" alt="Profile: dark mode, default region, profile photo"> | <img src="docs/screenshot_about_release.png" width="180" alt="About screen: version, release mode, prod environment, hosts"> |
 
-Screenshots: release v1.0.1 (x86_64 APK) on the Android emulator, real APIs, 2026-12-11.
+Screenshots from the Android emulator, 2026-12-11. An offline-state screenshot will be added after the manual check.
 
-## Run
+## Try it on your phone
+
+**[Download the APK (v1.0.1, arm64)](https://github.com/Bakdaulet01A/-travel-planner/releases/download/v1.0.1/app-arm64-v8a-release.apk)** —
+a signed release build for arm64-v8a, the CPU of modern Android phones. All versions: [Releases](https://github.com/Bakdaulet01A/-travel-planner/releases) · changes: [CHANGELOG.md](CHANGELOG.md).
+
+## Run it
 
 ```powershell
 flutter pub get
-# Offline, no network needed (the defence mode); password: demo123
+# Offline, no network needed (demo mode); password: demo123
 flutter run --dart-define=USE_FAKES=true --dart-define=ENV=fake
 # Real APIs: countries.dev + MockAPI + DummyJSON (sign in with a test user from dummyjson.com/users)
 flutter run --dart-define-from-file=env/dev.json
@@ -23,7 +27,12 @@ flutter test
 bash tool/check_layers.sh
 ```
 
-Releases: [v1.0.0 and v1.0.1 on GitHub](https://github.com/Bakdaulet01A/-travel-planner/releases) (arm64 APK in both, `symbols-1.0.1.zip` in v1.0.1; SHA-256 of the assets match the local builds) — see [CHANGELOG.md](CHANGELOG.md) and [docs/release.md](docs/release.md). Planted crash: [docs/trace.md](docs/trace.md). Manual checks: [docs/manual-checks.md](docs/manual-checks.md) (R12, R26, R31, R32 and fake mode done by the user on 2026-12-11; real phone still open). Postman checks: [docs/postman.md](docs/postman.md) — 13 requests, screenshots in `docs/postman/`.
+## Features
+
+- **Explore** — countries from countries.dev: search through the API, region filter, list/grid layout, detail screen, offline cache with a banner.
+- **My trips** — create, edit and delete trips stored on MockAPI.
+- **Sign in** — DummyJSON login; the token is kept in secure storage.
+- **Profile** — dark mode, default region, profile photo, About screen with version, build mode and hosts.
 
 ## Architecture in five lines
 
@@ -39,13 +48,29 @@ Releases: [v1.0.0 and v1.0.1 on GitHub](https://github.com/Bakdaulet01A/-travel-
 - `flutter analyze` (2026-12-11): `No issues found! (ran in 3.0s)`
 - `dart format .` (2026-12-11): `Formatted 77 files (0 changed) in 0.53 seconds.`
 
-## Team
+## APIs
 
-See [TEAM.md](TEAM.md). _To be filled in by the team._
+| Role | API | Notes |
+|---|---|---|
+| Catalogue (read-only) | `https://countries.dev` — `/countries`, `/name/{q}`, `/region/{r}`, `/alpha/{code}` | no key; REST Countries v3.1 was shut down (it now answers "version deprecated" and v5 needs an API key), so the catalogue moved here on 2026-12-10 |
+| Collection (CRUD) | MockAPI `https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/trips` | see [docs/mockapi.md](docs/mockapi.md) |
+| Login | DummyJSON `POST https://dummyjson.com/auth/login` | public test users only |
 
-## Decisions
+Only the MockAPI client sends `Authorization: Bearer` (R9); the catalogue and login clients never send the token.
 
-_To be written by the team: 8–12 sentences, each with the owner's name (R45)._
+## Documentation
+
+| Document | What is in it |
+|---|---|
+| [docs/requirements.md](docs/requirements.md) | Status of requirements R1–R45 |
+| [docs/release.md](docs/release.md) | Signing, build commands, release archive |
+| [docs/postman.md](docs/postman.md) | 13 Postman requests, screenshots in `docs/postman/` |
+| [docs/manual-checks.md](docs/manual-checks.md) | Manual checks R12, R26, R31, R32 and fake mode (done by the user on 2026-12-11; real phone still open) |
+| [docs/trace.md](docs/trace.md) | A planted crash and its annotated stack trace |
+| [docs/mockapi.md](docs/mockapi.md) | MockAPI resource and fields |
+| [docs/packages.md](docs/packages.md) | Packages used, with data from pub.dev (R33) |
+
+Releases: v1.0.0 and v1.0.1 both contain the arm64 APK; v1.0.1 also has `symbols-1.0.1.zip`. SHA-256 of the assets match the local builds.
 
 ## Pre-release checklist (14 boxes, R44)
 
@@ -66,14 +91,10 @@ State after both releases and the manual checks (2026-12-11): 13 of 14 ticked. O
 - [ ] 13. APK installed from the file on a real phone over mobile data
 - [x] 14. GitHub Releases v1.0.0 and v1.0.1 with the arm64 APK; CHANGELOG matches — proof: the Releases page; asset SHA-256 equal to `release_archive/` (checked through the GitHub API)
 
-## APIs
+## Team
 
-| Role | API | Notes |
-|---|---|---|
-| Catalogue (read-only) | `https://countries.dev` — `/countries`, `/name/{q}`, `/region/{r}`, `/alpha/{code}` | no key; REST Countries v3.1 was shut down (it now answers "version deprecated" and v5 needs an API key), so the catalogue moved here on 2026-12-10 |
-| Collection (CRUD) | MockAPI `https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/trips` | see [docs/mockapi.md](docs/mockapi.md) |
-| Login | DummyJSON `POST https://dummyjson.com/auth/login` | public test users only |
+See [TEAM.md](TEAM.md). _To be filled in by the team._
 
-Only the MockAPI client sends `Authorization: Bearer` (R9); the catalogue and login clients never send the token.
+## Decisions
 
-Requirement status R1–R45: [docs/requirements.md](docs/requirements.md).
+_To be written by the team: 8–12 sentences, each with the owner's name (R45)._
