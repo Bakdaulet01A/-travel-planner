@@ -18,7 +18,7 @@ flutter test
 bash tool/check_layers.sh
 ```
 
-Release: see [docs/release.md](docs/release.md). Postman checks: [docs/postman.md](docs/postman.md) — 13 requests, screenshots in `docs/postman/`.
+Releases: v1.0.0 (published on GitHub), v1.0.1 (built and signed locally) — see [CHANGELOG.md](CHANGELOG.md) and [docs/release.md](docs/release.md). Planted crash: [docs/trace.md](docs/trace.md). Postman checks: [docs/postman.md](docs/postman.md) — 13 requests, screenshots in `docs/postman/`.
 
 ## Architecture in five lines
 
@@ -30,9 +30,9 @@ Release: see [docs/release.md](docs/release.md). Postman checks: [docs/postman.m
 
 ## Quality
 
-- Tests: **41**, all green offline (`flutter test`, about 3 s of test time on the dev laptop).
-- `flutter analyze` (2026-12-11): `No issues found! (ran in 3.4s)`
-- `dart format .` (2026-12-11): `Formatted 74 files (0 changed) in 0.33 seconds.`
+- Tests: **48**, all green offline (`flutter test`: `00:02 +48: All tests passed!`, 2026-12-11).
+- `flutter analyze` (2026-12-11): `No issues found! (ran in 3.0s)`
+- `dart format .` (2026-12-11): `Formatted 77 files (0 changed) in 0.53 seconds.`
 
 ## Team
 
@@ -44,17 +44,17 @@ _To be written by the team: 8–12 sentences, each with the owner's name (R45)._
 
 ## Pre-release checklist (14 boxes, R44)
 
-State for v1.0.0 (2026-12-11): 9 of 14 ticked. Open: 5 (fakes with Wi-Fi off not re-checked), 6 (version bump comes with v1.0.1), 9 (symbols folder not found), 13 (no Android phone yet), 14 (no GitHub remote yet).
+State for v1.0.1 (2026-12-11): 11 of 14 ticked. Open: 5 (fakes with Wi-Fi off not re-checked by hand), 13 (no Android phone yet — the user has an iPhone), 14 (GitHub Release v1.0.1 not published yet; v1.0.0 is published).
 
 - [x] 1. `flutter analyze` shows 0 issues — proof: output above (2026-12-11)
 - [x] 2. `dart format .` makes no changes — proof: output above (2026-12-11)
-- [x] 3. All tests green offline — proof: 41 tests passed (2026-12-11)
+- [x] 3. All tests green offline — proof: 48 tests passed (2026-12-11)
 - [x] 4. `tool/check_layers.sh` prints nothing (2026-12-11)
 - [ ] 5. App runs with `USE_FAKES=true` with Wi-Fi off
-- [ ] 6. applicationId `kz.bakdaulet.travelplanner`, version bumped (`1.0.1+2` or later)
+- [x] 6. applicationId `kz.bakdaulet.travelplanner`, version bumped (`1.0.1+2` or later) — proof: `pubspec.yaml`; `aapt dump badging`: `versionName='1.0.1'`
 - [x] 7. Own keystore; `key.properties` and `*.jks` not in git history — proof: `git log --all -- "*.jks"` prints nothing (2026-12-11)
 - [x] 8. Release signed with it — proof: `docs/printcert.txt` (`CN=Bakdaulet Absatarov`)
-- [ ] 9. Built with `--release --split-per-abi --obfuscate --split-debug-info`; symbols archived
+- [x] 9. Built with `--release --split-per-abi --obfuscate --split-debug-info`; symbols archived — proof: `symbols-1.0.1.zip` kept outside git (`release_archive/v1.0.1/`, to attach to the GitHub Release). v1.0.0 symbols were not kept
 - [x] 10. About shows version, release mode, `prod`, the host — proof: `docs/screenshot_about_release.png`
 - [x] 11. Own icon, Android 12 splash, app name "Travel Planner" — proof: `assets/`, `AndroidManifest.xml`
 - [x] 12. Only INTERNET and CAMERA permissions; iOS camera usage string — proof: `AndroidManifest.xml`, `Info.plist`

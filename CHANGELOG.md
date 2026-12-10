@@ -6,6 +6,19 @@ All notable changes. Each released version matches a GitHub Release (R4, R44).
 
 _Nothing yet._
 
+## [1.0.1] - 2026-12-11
+
+Second signed release (`1.0.1+2`, `env/prod.json`, same upload key).
+
+### Changed
+- Trip form rules (budget above 0, end date not before start) moved to
+  `TripRules`, so each rule has a test; the form looks and behaves the same.
+
+### Added
+- Tests for the form rules and for leaving the country screen mid-load (48 tests).
+- `docs/trace.md`: a planted crash with its real stack trace, annotated.
+- Obfuscation symbols archived for this version (`symbols-1.0.1.zip`).
+
 ## [1.0.0] - 2026-12-11
 
 First signed release (`1.0.0+1`, `env/prod.json`).

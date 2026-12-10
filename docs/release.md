@@ -44,7 +44,7 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbo
 ```
 
 Output: `build\app\outputs\flutter-apk\app-arm64-v8a-release.apk` (plus armeabi-v7a, x86_64).
-`symbols/` is gitignored: zip `symbols\1.0.0` and attach it to the GitHub Release
+For v1.0.1 use `symbols/1.0.1`. `symbols/` is gitignored: zip `symbols\<version>` and attach it to the GitHub Release
 (or keep it next to the keystore backup).
 
 ## 5. Prove the signature
@@ -85,3 +85,10 @@ git log --all --oneline -- "*.jks" android/key.properties
 ```
 
 must print nothing. Then tick the 14-box checklist in the README.
+
+## Local archive
+
+`release_archive/` (gitignored) keeps a copy of each published build:
+`v1.0.0/` — the four APKs of the first release (its symbols were not kept);
+`v1.0.1/` — three split APKs and `symbols-1.0.1.zip` (built 2026-12-11,
+signature in `docs/printcert_v1.0.1.txt`).

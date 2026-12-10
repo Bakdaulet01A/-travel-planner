@@ -1,0 +1,4 @@
+﻿Verified using v2 scheme (APK Signature Scheme v2): true
+V2 Signer: certificate DN: CN=Bakdaulet Absatarov, OU=?????, O=????, L=Almaty, ST=Almaty obl, C=KZ
+V2 Signer: certificate SHA-256 digest: 436be2539326ce2bc0b12439a1d93c7d696a142f0111cf6e46eb2fd8b7646c7a
+V2 Signer: public key SHA-256 digest: 2f137e7339d1c92a4e3080cfa740c7f67dc37fd75531f554838c8d909208b788

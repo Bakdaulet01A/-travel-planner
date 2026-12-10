@@ -7,14 +7,14 @@ Postman evidence (sections 1–2 of the brief): **done** — 13 screenshots in `
 Legend: **Done** — in code and checked (tests, analyzer or emulator run);
 **Code** — implemented, not yet checked by hand; **Partial**; **Pending** — needs the team or an action outside the code.
 
-Summary (2026-12-11, after v1.0.0): Done 31 · Code 4 (R12, R26, R31, R32) · Partial 7 (R4, R36, R38, R39, R43, R44, R45) · Pending 3 (R1, R2, R3).
+Summary (2026-12-11, v1.0.1): Done 35 · Code 4 (R12, R26, R31, R32) · Partial 3 (R43, R44, R45) · Pending 3 (R1, R2, R3).
 
 | R | Status | Where / what is left |
 |---|---|---|
 | R1 | Pending | `TEAM.md` is a template; names, owners and decisions are not filled in yet |
 | R2 | Pending | Pull requests on GitHub with reviews by the partner |
 | R3 | Pending | `git shortlog -sn` with both names, at least 35 % each |
-| R4 | Partial | `CHANGELOG.md` has `[1.0.0] - 2026-12-11`; the second entry and both GitHub Releases come with v1.0.1 |
+| R4 | Done | `CHANGELOG.md`: `[1.0.0]` and `[1.0.1]`; GitHub Release v1.0.0 published, v1.0.1 still to publish (R44) |
 | R5 | Done | `lib/core/api/api_client.dart`; tests in `test/core/api/` |
 | R6 | Done | `api_exception.dart` (6 subclasses); exhaustive switch in `core/widgets/error_view.dart` |
 | R7 | Done | `*_repository.dart`, `http_*`, `fake_*` per resource; fakes have `failWith` and `delay` |
@@ -22,7 +22,7 @@ Summary (2026-12-11, after v1.0.0): Done 31 · Code 4 (R12, R26, R31, R32) · Pa
 | R9 | Done | Only the trips `ApiClient` gets `SecureStore`; `AuthUser` has no token field |
 | R10 | Done | `tool/check_layers.sh` prints nothing |
 | R11 | Done | `ApiClient._log`, `kDebugMode` only, no headers logged |
-| R12 | Code | Generation counter in `CountriesModel`; `CountryDetailModel` ignores late answers after dispose. Console check while popping mid-load is still to do by hand |
+| R12 | Code | Generation counter in `CountriesModel`; `CountryDetailModel` drops late answers after dispose — test `leaving the screen mid-load drops the late answer` (red when the guard is removed: "used after being disposed"). The console check while popping mid-load on a device is still to do by hand |
 | R13 | Done | Immutable models, `copyWith`, round-trip tests; nested `Currency.fromJson`, `flags`, `maps`, `languages` from countries.dev |
 | R14 | Done | `json_read.dart`: `num` → `toInt`/`toDouble`, nullable `T?`, no `!` |
 | R15 | Done | Repositories wrap `FormatException` → `BadResponseException('trips: field "budget" …')`; tested |
@@ -46,13 +46,13 @@ Summary (2026-12-11, after v1.0.0): Done 31 · Code 4 (R12, R26, R31, R32) · Pa
 | R33 | Done | `docs/packages.md`; `pubspec.lock` committed |
 | R34 | Done | `lib/core`, `lib/features/<name>`; builds ≤ 60 lines; sealed `ApiException` subclasses share one file by language rule |
 | R35 | Done | 41 tests, offline, about 3 s of test time |
-| R36 | Partial | Rules covered: double save, delete after server, cache offline, dates, stale search. Add a test for any other rule you plan to name at the defence |
+| R36 | Done | Rules with red-if-broken tests: double save, failed delete keeps the item, offline cache, stale search, late detail answer, budget above 0, end date not before start (`trip_rules_test.dart`; checked red by breaking `budget <= 0`) |
 | R37 | Done | `flutter analyze`: `No issues found!`; `dart format .`: `Formatted 74 files (0 changed)`; both pasted in the README (2026-12-11) |
-| R38 | Partial | No `print()`; `docs/trace.md` (annotated planted crash) is still to do |
-| R39 | Partial | `kz.bakdaulet.travelplanner`, `flutter.*` values; version is `1.0.0+1`, bump at the second release |
+| R38 | Done | No `print()` in `lib/`; `log()` in debug only; `docs/trace.md` — real trace of a planted `as double` crash: message, first own frame `trip.dart 26:28`, path |
+| R39 | Done | `kz.bakdaulet.travelplanner`; `flutter.*` values; `version: 1.0.1+2` (APK: `versionName='1.0.1'`, versionCode 2002 for arm64) |
 | R40 | Done | Own keystore (`CN=Bakdaulet Absatarov`); `android/key.properties` and `*.jks` gitignored, never in history (full-history scan 2026-12-11); release signed with it — `docs/printcert.txt` (apksigner output: `keytool -printcert -jarfile` cannot read v2-only APKs); SHA-256 matches the built arm64 APK |
 | R41 | Done | `lib/core/env.dart`, `env/dev.json`, `env/prod.json` (MockAPI host set), About screen; no host switch |
 | R42 | Done | Own adaptive icon and Android 12 splash, name "Travel Planner", INTERNET + CAMERA, iOS camera string. iOS not built (Windows) |
-| R43 | Partial | Signed release v1.0.0 built and checked on the Pixel 7 emulator (`docs/screenshot_about_release.png`: 1.0.0 (1), release, prod, hosts). **Missing:** no `symbols/1.0.0` found in the project, so the symbol archive cannot be shown; install on a real Android phone over mobile data not done (the user has only an iPhone) |
-| R44 | Partial | Checklist in README partly ticked with proofs; no GitHub remote yet, so no GitHub Releases |
+| R43 | Partial | v1.0.1 built with `--release --split-per-abi --obfuscate --split-debug-info=symbols/1.0.1` and `env/prod.json`; symbols zipped (outside git); signature `docs/printcert_v1.0.1.txt` (same certificate as v1.0.0). v1.0.0 symbols were not kept. **Missing:** install from the file on a real Android phone over mobile data |
+| R44 | Partial | GitHub Release v1.0.0 with the arm64 APK is published (by the user); v1.0.1 is built but not yet published; checklist 11/14 ticked |
 | R45 | Partial | README skeleton; screenshots, team table and Decisions to be written |

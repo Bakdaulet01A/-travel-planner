@@ -53,3 +53,5 @@ app.*.map.json
 *.keystore
 # Obfuscation symbols are archived outside git (see docs/release.md)
 /symbols/
+# Local copies of published APKs and symbols (also attached to GitHub Releases)
+/release_archive/

@@ -7,6 +7,7 @@ import '../../core/widgets/busy_button.dart';
 import '../../core/widgets/confirm_dialog.dart';
 import '../../core/widgets/error_view.dart';
 import 'trip.dart';
+import 'trip_rules.dart';
 import 'trip_status.dart';
 import 'trips_model.dart';
 import 'widgets/rating_input.dart';
@@ -176,9 +177,7 @@ class _TripFormScreenState extends State<TripFormScreen> {
       prefixIcon: const Icon(Icons.event_rounded),
     ),
     onTap: () => _pickDate(start: start),
-    validator: (_) => !start && _endDate.isBefore(_startDate)
-        ? 'The end date must not be before the start date'
-        : null,
+    validator: (_) => start ? null : TripRules.datesError(_startDate, _endDate),
   );
 
   Widget _budgetField() => TextFormField(
@@ -190,12 +189,7 @@ class _TripFormScreenState extends State<TripFormScreen> {
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     textInputAction: TextInputAction.next,
     onTapOutside: (_) => FocusScope.of(context).unfocus(),
-    validator: (value) {
-      final budget = double.tryParse(value?.trim() ?? '');
-      if (budget == null) return 'Enter a number';
-      if (budget <= 0) return 'The budget must be more than 0';
-      return null;
-    },
+    validator: TripRules.budgetError,
   );
 
   Widget _statusField() => DropdownButtonFormField<TripStatus>(
