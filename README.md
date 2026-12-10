@@ -4,11 +4,11 @@ Explore countries, open one, and plan a trip: a Flutter app for travellers that 
 **countries.dev** catalogue, stores trips on a **MockAPI** backend with full CRUD, and signs in
 through **DummyJSON**.
 
-| Explore | Country detail | Profile | About (release build) |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/catalogue.png" width="180" alt="Explore: countries from countries.dev"> | <img src="docs/screenshots/country_detail.png" width="180" alt="Country detail with nested currency and language"> | <img src="docs/screenshots/r32_persistence.png" width="180" alt="Profile: dark mode, default region, profile photo"> | <img src="docs/screenshot_about_release.png" width="180" alt="About screen: version, release mode, prod environment, hosts"> |
+| Explore | Offline | Country detail | Profile | About (release build) |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/catalogue.png" width="160" alt="Explore: countries from countries.dev"> | <img src="docs/screenshots/offline_catalogue.png" width="160" alt="Offline: banner and the saved catalogue"> | <img src="docs/screenshots/country_detail.png" width="160" alt="Country detail with nested currency and language"> | <img src="docs/screenshots/r32_persistence.png" width="160" alt="Profile: dark mode, default region, profile photo"> | <img src="docs/screenshot_about_release.png" width="160" alt="About screen: version, release mode, prod environment, hosts"> |
 
-Screenshots from the Android emulator, 2026-12-11. An offline-state screenshot will be added after the manual check.
+Screenshots from the Android emulator, 2026-12-11. Offline: with the network off, the catalogue shows the list saved earlier under a banner with the save time.
 
 ## Try it on your phone
 
