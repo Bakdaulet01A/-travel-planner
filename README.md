@@ -23,7 +23,7 @@ flutter test
 bash tool/check_layers.sh
 ```
 
-Releases: [v1.0.0 and v1.0.1 on GitHub](https://github.com/Bakdaulet01A/-travel-planner/releases) (arm64 APK in both, `symbols-1.0.1.zip` in v1.0.1; SHA-256 of the assets match the local builds) — see [CHANGELOG.md](CHANGELOG.md) and [docs/release.md](docs/release.md). Planted crash: [docs/trace.md](docs/trace.md). Manual checks still to record: [docs/manual-checks.md](docs/manual-checks.md). Postman checks: [docs/postman.md](docs/postman.md) — 13 requests, screenshots in `docs/postman/`.
+Releases: [v1.0.0 and v1.0.1 on GitHub](https://github.com/Bakdaulet01A/-travel-planner/releases) (arm64 APK in both, `symbols-1.0.1.zip` in v1.0.1; SHA-256 of the assets match the local builds) — see [CHANGELOG.md](CHANGELOG.md) and [docs/release.md](docs/release.md). Planted crash: [docs/trace.md](docs/trace.md). Manual checks: [docs/manual-checks.md](docs/manual-checks.md) (R12, R26, R31, R32 and fake mode done by the user on 2026-12-11; real phone still open). Postman checks: [docs/postman.md](docs/postman.md) — 13 requests, screenshots in `docs/postman/`.
 
 ## Architecture in five lines
 
@@ -49,13 +49,13 @@ _To be written by the team: 8–12 sentences, each with the owner's name (R45)._
 
 ## Pre-release checklist (14 boxes, R44)
 
-State after both releases (2026-12-11): 12 of 14 ticked. Open: 5 (fakes with Wi-Fi off not re-checked by hand), 13 (no Android phone yet — the user has only an iPhone).
+State after both releases and the manual checks (2026-12-11): 13 of 14 ticked. Open: 13 (no Android phone yet — the user has only an iPhone). Note: symbols of v1.0.0 were not kept; v1.0.1 symbols are attached to its Release.
 
 - [x] 1. `flutter analyze` shows 0 issues — proof: output above (2026-12-11)
 - [x] 2. `dart format .` makes no changes — proof: output above (2026-12-11)
 - [x] 3. All tests green offline — proof: 48 tests passed (2026-12-11)
 - [x] 4. `tool/check_layers.sh` prints nothing (2026-12-11)
-- [ ] 5. App runs with `USE_FAKES=true` with Wi-Fi off
+- [x] 5. App runs with `USE_FAKES=true` with Wi-Fi off — proof: `docs/screenshots/fake_mode_offline.png` (user, emulator in airplane mode: catalogue and CRUD)
 - [x] 6. applicationId `kz.bakdaulet.travelplanner`, version bumped (`1.0.1+2` or later) — proof: `pubspec.yaml`; `aapt dump badging`: `versionName='1.0.1'`
 - [x] 7. Own keystore; `key.properties` and `*.jks` not in git history — proof: `git log --all -- "*.jks"` prints nothing (2026-12-11)
 - [x] 8. Release signed with it — proof: `docs/printcert.txt` (`CN=Bakdaulet Absatarov`)

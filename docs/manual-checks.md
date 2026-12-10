@@ -1,4 +1,9 @@
-# Manual checks still to record
+# Manual checks
+
+**State 2026-12-11:** sections 1–5 done by the user on the Pixel 7 emulator
+(screenshots in `docs/screenshots/`: `r12_navigation_check.png`, `r26_double_tap.png`,
+`r31_camera_blocked.png`, `r32_persistence.png`, `fake_mode_offline.png`).
+Section 6 (real Android phone) and section 7 (team) are still open.
 
 Each check gives a proof file. Put screenshots in `docs/manual/`, then update
 `docs/requirements.md` and the README checklist with what you actually saw.
